@@ -4,8 +4,6 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        ArithmeticOperations arithmeticOperations = new ArithmeticOperations();
-
         Scanner scanner = new Scanner(System.in);
         System.out.println("Какое арифметическое действие хотите выполнить?");
         String inputVariable = scanner.nextLine();
@@ -15,16 +13,11 @@ public class Main {
         int b = scanner.nextInt();
 
         switch (inputVariable) {
-            case "+": arithmeticOperations.addition(a, b);
-            break;
-            case "-": arithmeticOperations.subtraction(a, b);
-            break;
-            case "*": arithmeticOperations.multiplication(a, b);
-            break;
-            case "/": arithmeticOperations.division(a, b);
-            break;
-            default:
-                System.out.println("Вы ввели неверное действие");
+            case "+" -> ArithmeticOperations.addition(a, b);
+            case "-" -> ArithmeticOperations.subtraction(a, b);
+            case "*" -> ArithmeticOperations.multiplication(a, b);
+            case "/" -> ArithmeticOperations.division(a, b);
+            default -> System.out.println("Вы ввели неверное действие");
         }
     }
 }
